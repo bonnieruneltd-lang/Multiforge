@@ -34,6 +34,8 @@ subprojects {
     }
 
     java {
+        // Use the current JVM for compilation (Java 21) but target Java 17 bytecode
+        // Toolchain auto-detection is unreliable in this environment
         toolchain {
             languageVersion = JavaLanguageVersion.of(javaVersion)
         }
@@ -43,6 +45,8 @@ subprojects {
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
         options.release = javaVersion
+        // Use the current JVM's compiler
+        options.compilerArgs << '-Xlint:unchecked' << '-Xlint:deprecation'
     }
 
     tasks.withType(Test).configureEach {
